@@ -1,0 +1,53 @@
+<header class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 motion-reduce:transition-none"
+    [class.bg-white/80]="isScrolled()" [class.backdrop-blur-md]="isScrolled()" [class.shadow-sm]="isScrolled()"
+    [class.border-b]="isScrolled()" [class.border-slate-200]="isScrolled()">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+        
+        <a href="#" class="flex items-center" (click)="closeMenu()">
+            <img ngSrc="assets/logo.png" width="48" height="48" priority alt="Novah Sphere"
+                class="h-10 w-10 shrink-0 object-contain transition-[filter] duration-300 motion-reduce:transition-none sm:h-12 sm:w-12"
+                [class.brightness-0]="!isScrolled()" [class.invert]="!isScrolled()" />
+        </a>
+
+        <nav class="hidden items-center gap-9 md:flex">
+            @for (link of navLinks; track link.href) {
+            <a [href]="link.href" [class]="navLinkClass()">
+                {{ link.label }}
+            </a>
+            }
+        </nav>
+
+        <a href="#contact" [class]="desktopCtaClass()">
+            Book a Strategy Call
+        </a>
+
+        <button type="button" class="relative z-50 flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
+            (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen()" aria-label="Toggle navigation menu">
+            <span class="h-0.5 w-6 rounded-full transition-all duration-300 motion-reduce:transition-none"
+                [class.bg-white]="!isScrolled()" [class.bg-slate-800]="isScrolled()" [class.rotate-45]="isMenuOpen()"
+                [class.translate-y-2]="isMenuOpen()"></span>
+            <span class="h-0.5 w-6 rounded-full transition-all duration-300 motion-reduce:transition-none"
+                [class.bg-white]="!isScrolled()" [class.bg-slate-800]="isScrolled()"
+                [class.opacity-0]="isMenuOpen()"></span>
+            <span class="h-0.5 w-6 rounded-full transition-all duration-300 motion-reduce:transition-none"
+                [class.bg-white]="!isScrolled()" [class.bg-slate-800]="isScrolled()" [class.-rotate-45]="isMenuOpen()"
+                [class.-translate-y-2]="isMenuOpen()"></span>
+        </button>
+    </div>
+
+    <nav class="overflow-hidden border-t border-slate-200 bg-white transition-all duration-300 ease-in-out motion-reduce:transition-none md:hidden"
+        [class.max-h-0]="!isMenuOpen()" [class.border-t-0]="!isMenuOpen()" [class.max-h-96]="isMenuOpen()">
+        <div class="flex flex-col gap-1 px-6 py-4">
+            @for (link of navLinks; track link.href) {
+            <a [href]="link.href" (click)="closeMenu()"
+                class="rounded-md px-3 py-3 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">
+                {{ link.label }}
+            </a>
+            }
+            <a href="#contact" (click)="closeMenu()"
+                class="mt-2 rounded-sm bg-slate-800 px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-slate-700">
+                Book a Strategy Call
+            </a>
+        </div>
+    </nav>
+</header>
